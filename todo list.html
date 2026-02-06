@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do Without DOM</title>
+</head>
+<body>
+
+<script>
+    let todoList = [];
+
+    function showMenu() {
+        return prompt(
+            "TO-DO LIST MENU\n" +
+            "1. Add Task\n" +
+            "2. View Tasks\n" +
+            "3. Complete Task\n" +
+            "4. Remove Task\n" +
+            "5. Exit\n\n" +
+            "Enter your choice:"
+        );
+    }
+
+    function addTask() {
+        let task = prompt("Enter task name:");
+        if (task) {
+            todoList.push({ name: task, done: false });
+            alert("Task added");
+        }
+    }
+
+    function viewTasks() {
+        if (todoList.length === 0) {
+            alert("No tasks available");
+            return;
+        }
+
+        let output = "Your Tasks:\n";
+        for (let i = 0; i < todoList.length; i++) {
+            output +=
+                (i + 1) + ". " +
+                todoList[i].name +
+                " - " +
+                (todoList[i].done ? "Done" : "Pending") +
+                "\n";
+        }
+        alert(output);
+        console.log(output);
+    }
+
+    function completeTask() {
+        let num = prompt("Enter task number to mark as done:");
+        let index = num - 1;
+
+        if (todoList[index]) {
+            todoList[index].done = true;
+            alert("Task marked as completed");
+        } else {
+            alert("Invalid task number");
+        }
+    }
+
+    function removeTask() {
+        let num = prompt("Enter task number to remove:");
+        let index = num - 1;
+
+        if (todoList[index]) {
+            todoList.splice(index, 1);
+            alert("Task removed");
+        } else {
+            alert("Invalid task number");
+        }
+    }
+
+    // Main loop
+    while (true) {
+        let choice = showMenu();
+
+        if (choice === "1") addTask();
+        else if (choice === "2") viewTasks();
+        else if (choice === "3") completeTask();
+        else if (choice === "4") removeTask();
+        else if (choice === "5") {
+            alert("Exiting To-Do List");
+            break;
+        } else {
+            alert("Invalid choice");
+        }
+    }
+</script>
+
+</body>
+</html>
